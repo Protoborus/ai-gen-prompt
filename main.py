@@ -73,4 +73,4 @@ def py_get_vocab():
 
 # Запуск приложения
 if __name__ == '__main__':
-    eel.start('index.html', size=(1280, 800))
+    eel.start('prompt_builder.html', size=(1280, 800))
