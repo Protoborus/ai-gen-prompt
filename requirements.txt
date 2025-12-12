@@ -1,2 +1,4 @@
 eel
 deep-translator
+requests
+beautifulsoup4
