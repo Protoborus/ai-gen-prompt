@@ -1,0 +1,1352 @@
+{
+  "age": [
+    {
+      "term": "18 years old",
+      "desc": "18 лет (совершеннолетняя)"
+    },
+    {
+      "term": "Young adult, 20s",
+      "desc": "Молодая девушка (20+ лет)"
+    },
+    {
+      "term": "Mature female, MILF",
+      "desc": "Зрелая женщина, MILF"
+    },
+    {
+      "term": "Teenage look, barely legal",
+      "desc": "Подростковый вид (barely legal, 18+)"
+    },
+    {
+      "term": "Middle-aged, 40s",
+      "desc": "Средний возраст (40+ лет)"
+    },
+    {
+      "term": "Elderly, granny",
+      "desc": "Пожилая женщина (granny)"
+    }
+  ],
+  "hair": [
+    {
+      "term": "Long blonde hair, messy",
+      "desc": "Длинные блондинистые, растрепанные"
+    },
+    {
+      "term": "Black hair, bob cut",
+      "desc": "Черные волосы, стрижка каре"
+    },
+    {
+      "term": "Twin tails, pink hair",
+      "desc": "Два хвоста, розовые волосы"
+    },
+    {
+      "term": "Ponytail, high",
+      "desc": "Высокий конский хвост"
+    },
+    {
+      "term": "Braided hair, side braid",
+      "desc": "Заплетенные волосы, коса сбоку"
+    },
+    {
+      "term": "Short pixie cut",
+      "desc": "Короткая стрижка пикси"
+    },
+    {
+      "term": "Wet hair, dripping",
+      "desc": "Мокрые волосы (стекает вода)"
+    },
+    {
+      "term": "White hair, long straight",
+      "desc": "Белые длинные прямые волосы"
+    },
+    {
+      "term": "Dyed hair, multicolored",
+      "desc": "Крашеные разноцветные волосы"
+    },
+    {
+      "term": "Bangs covering eyes",
+      "desc": "Челка закрывает глаза (Hentai protagonist style)"
+    },
+    {
+      "term": "Hair over one eye",
+      "desc": "Волосы закрывают один глаз"
+    },
+    {
+      "term": "Curly red hair, voluminous",
+      "desc": "Кудрявые рыжие волосы, объемные"
+    },
+    {
+      "term": "Bald head, shaved",
+      "desc": "Лысая голова, бритая"
+    },
+    {
+      "term": "Mohawk, punk style",
+      "desc": "Ирокез, панк-стиль"
+    },
+    {
+      "term": "Dreadlocks, long",
+      "desc": "Дреды, длинные"
+    },
+    {
+      "term": "Updo, elegant bun",
+      "desc": "Прическа вверх, элегантный пучок"
+    },
+    {
+      "term": "Hair extensions, extra long",
+      "desc": "Наращенные волосы, сверхдлинные"
+    },
+    {
+      "term": "Blue hair, wavy",
+      "desc": "Синие волосы, волнистые"
+    },
+    {
+      "term": "Green hair, spiky",
+      "desc": "Зеленые волосы, торчащие"
+    },
+    {
+      "term": "Silver hair, metallic shine",
+      "desc": "Серебряные волосы, металлический блеск"
+    },
+    {
+      "term": "Pastel purple hair, soft",
+      "desc": "Пастельно-фиолетовые волосы, мягкие"
+    },
+    {
+      "term": "Asymmetrical cut",
+      "desc": "Асимметричная стрижка"
+    },
+    {
+      "term": "Shaved sides, undercut",
+      "desc": "Выбритые виски, андеркат"
+    }
+  ],
+  "face": [
+    {
+      "term": "Ahegao, rolling eyes",
+      "desc": "Ахэгао (закатанные глаза, язык)"
+    },
+    {
+      "term": "Blushing, embarrassed",
+      "desc": "Краснеет, смущена"
+    },
+    {
+      "term": "Biting lip, seductive",
+      "desc": "Кусает губу, соблазнительно"
+    },
+    {
+      "term": "Heavy makeup, eyeshadow",
+      "desc": "Яркий макияж, тени"
+    },
+    {
+      "term": "Tears, crying",
+      "desc": "Слезы (драматично)"
+    },
+    {
+      "term": "Angry expression, frown",
+      "desc": "Злое выражение, хмурится"
+    },
+    {
+      "term": "Expressionless, empty eyes",
+      "desc": "Безэмоциональная, пустые глаза"
+    },
+    {
+      "term": "Looking at viewer, eye contact",
+      "desc": "Зрительный контакт"
+    },
+    {
+      "term": "Smirk, naughty smile",
+      "desc": "Ухмылка, пошлая улыбка"
+    },
+    {
+      "term": "Winking, playful",
+      "desc": "Подмигивает, игриво"
+    },
+    {
+      "term": "Scared, wide eyes",
+      "desc": "Испугана, широко открытые глаза"
+    },
+    {
+      "term": "Laughing, joyful",
+      "desc": "Смеется, радостно"
+    },
+    {
+      "term": "Pierced tongue",
+      "desc": "Пирсинг языка"
+    },
+    {
+      "term": "Freckles, natural",
+      "desc": "Веснушки, натуральные"
+    },
+    {
+      "term": "Scar on cheek",
+      "desc": "Шрам на щеке"
+    },
+    {
+      "term": "Heterochromia, different eyes",
+      "desc": "Гетерохромия, разные глаза"
+    },
+    {
+      "term": "Glowing eyes, supernatural",
+      "desc": "Светящиеся глаза, сверхъестественно"
+    },
+    {
+      "term": "Makeup running, messy",
+      "desc": "Размазанный макияж"
+    },
+    {
+      "term": "Heart-shaped pupils",
+      "desc": "Сердечки в глазах (влюбленность)"
+    }
+  ],
+  "body": [
+    {
+      "term": "Curvy, hourglass figure",
+      "desc": "Фигура песочные часы, пышная"
+    },
+    {
+      "term": "Huge breasts, cleavage",
+      "desc": "Огромная грудь, декольте"
+    },
+    {
+      "term": "Small breasts, flat chest",
+      "desc": "Маленькая грудь, плоская"
+    },
+    {
+      "term": "Thick thighs, soft skin",
+      "desc": "Полные мягкие бедра"
+    },
+    {
+      "term": "Wide hips",
+      "desc": "Широкие бедра"
+    },
+    {
+      "term": "Slim, skinny, ribs",
+      "desc": "Худая, видны ребра"
+    },
+    {
+      "term": "Abs, toned stomach",
+      "desc": "Пресс, спортивный живот"
+    },
+    {
+      "term": "Pale skin, porcelain",
+      "desc": "Бледная фарфоровая кожа"
+    },
+    {
+      "term": "Tanned skin, tanlines",
+      "desc": "Загорелая, следы от бикини"
+    },
+    {
+      "term": "Oiled skin, shiny",
+      "desc": "Намасленная, блестящая кожа"
+    },
+    {
+      "term": "Sweaty skin, wet",
+      "desc": "Вспотевшая, влажная"
+    },
+    {
+      "term": "Hairy armpits",
+      "desc": "Волосатые подмышки"
+    },
+    {
+      "term": "Pubic hair, bush",
+      "desc": "Волосы внизу (естественно)"
+    },
+    {
+      "term": "Landing strip",
+      "desc": "Интимная стрижка (полоска)"
+    },
+    {
+      "term": "Shaven pussy",
+      "desc": "Полностью выбритая"
+    },
+    {
+      "term": "Nipple piercing",
+      "desc": "Пирсинг сосков"
+    },
+    {
+      "term": "Navel piercing",
+      "desc": "Пирсинг пупка"
+    },
+    {
+      "term": "Tattoo sleeve",
+      "desc": "Тату-рукав"
+    },
+    {
+      "term": "Cameltoe",
+      "desc": "Верблюжья лапка (через одежду)"
+    },
+    {
+      "term": "Large areolas",
+      "desc": "Большие ареолы"
+    },
+    {
+      "term": "Inverted nipples",
+      "desc": "Втянутые соски"
+    },
+    {
+      "term": "Muscular arms",
+      "desc": "Мускулистые руки"
+    },
+    {
+      "term": "Cellulite, natural",
+      "desc": "Целлюлит, натуральный"
+    },
+    {
+      "term": "Stretch marks",
+      "desc": "Растяжки"
+    },
+    {
+      "term": "Futanari, penis",
+      "desc": "Футанари (с членом)"
+    },
+    {
+      "term": "Pregnant, belly",
+      "desc": "Беременная, живот"
+    },
+    {
+      "term": "Lactating breasts",
+      "desc": "Лактирующая грудь"
+    },
+    {
+      "term": "Veiny breasts",
+      "desc": "Вены на груди"
+    },
+    {
+      "term": "Hairy legs",
+      "desc": "Волосатые ноги"
+    },
+    {
+      "term": "Freckled body",
+      "desc": "Веснушки по телу"
+    },
+    {
+      "term": "Scarred skin",
+      "desc": "Шрамы на коже"
+    },
+    {
+      "term": "Bruises, marks",
+      "desc": "Синяки, отметины"
+    },
+    {
+      "term": "Body writing, slut",
+      "desc": "Надписи на теле (slut и т.п.)"
+    },
+    {
+      "term": "Pierced clit",
+      "desc": "Пирсинг клитора"
+    },
+    {
+      "term": "Labia piercing",
+      "desc": "Пирсинг половых губ"
+    },
+    {
+      "term": "Pierced nipples, barbells",
+      "desc": "Пирсинг сосков, штанги"
+    },
+    {
+      "term": "Tattooed breasts",
+      "desc": "Татуировки на груди"
+    },
+    {
+      "term": "Veiny arms",
+      "desc": "Вены на руках"
+    },
+    {
+      "term": "Dimples of Venus",
+      "desc": "Ямочки Венеры"
+    },
+    {
+      "term": "Hourglass waist",
+      "desc": "Талия песочные часы"
+    },
+    {
+      "term": "Bubble butt",
+      "desc": "Круглая попка"
+    },
+    {
+      "term": "Thick calves",
+      "desc": "Полные икры"
+    },
+    {
+      "term": "Slim ankles",
+      "desc": "Тонкие лодыжки"
+    },
+    {
+      "term": "Long neck",
+      "desc": "Длинная шея"
+    },
+    {
+      "term": "Collarbone visible",
+      "desc": "Видны ключицы"
+    },
+    {
+      "term": "Soft belly",
+      "desc": "Мягкий животик"
+    },
+    {
+      "term": "Hip dips",
+      "desc": "Впадины на бедрах"
+    },
+    {
+      "term": "Knee-high socks imprint",
+      "desc": "Следы от гольфов"
+    },
+    {
+      "term": "Nail marks on skin",
+      "desc": "Царапины от ногтей"
+    },
+    {
+      "term": "Love bites, hickeys",
+      "desc": "Засосы, синяки от поцелуев"
+    },
+    {
+      "term": "Sweat beads",
+      "desc": "Капельки пота"
+    },
+    {
+      "term": "Body oil glistening",
+      "desc": "Блеск масла на теле"
+    },
+    {
+      "term": "Tan lines on breasts",
+      "desc": "Следы загара на груди"
+    },
+    {
+      "term": "Natural bush",
+      "desc": "Естественные волосы внизу"
+    },
+    {
+      "term": "Athletic build, fit",
+      "desc": "Атлетическое телосложение, фитнес"
+    },
+    {
+      "term": "Chubby, BBW",
+      "desc": "Полная, BBW"
+    },
+    {
+      "term": "Plus-size, voluptuous",
+      "desc": "Пышная, плюс-сайз"
+    },
+    {
+      "term": "Amazonian, muscular tall",
+      "desc": "Амазонка, мускулистая и высокая"
+    },
+    {
+      "term": "Petite, short stature",
+      "desc": "Миниатюрная, невысокая"
+    },
+    {
+      "term": "Tall female",
+      "desc": "Высокая девушка"
+    },
+    {
+      "term": "beautiful breasts",
+      "desc": "красивая грудь"
+    },
+    {
+      "term": "large breasts",
+      "desc": "большая грудь"
+    },
+    {
+      "term": "aroused breasts",
+      "desc": "возбужденная грудь"
+    }
+  ],
+  "poses": [
+    {
+      "term": "Doggystyle, from behind",
+      "desc": "Догги-стайл, вид сзади"
+    },
+    {
+      "term": "Missionary, legs up",
+      "desc": "Миссионерская, ноги вверх"
+    },
+    {
+      "term": "Cowgirl pose, riding",
+      "desc": "Наездница (сверху)"
+    },
+    {
+      "term": "Reverse cowgirl",
+      "desc": "Наездница спиной"
+    },
+    {
+      "term": "Spreading legs, presenting",
+      "desc": "Раздвигает ноги руками"
+    },
+    {
+      "term": "Spreading pussy",
+      "desc": "Раздвигает половые губы"
+    },
+    {
+      "term": "Bent over, looking back",
+      "desc": "Наклонилась, оглядывается"
+    },
+    {
+      "term": "All fours, ass up",
+      "desc": "На четвереньках, таз вверх"
+    },
+    {
+      "term": "Arched back, orgasm",
+      "desc": "Выгнутая спина (в экстазе)"
+    },
+    {
+      "term": "Jack-o-challenge pose",
+      "desc": "Таз высоко, голова низко"
+    },
+    {
+      "term": "Squatting, peeing",
+      "desc": "На корточках (писает/M-pose)"
+    },
+    {
+      "term": "Lying on back, spread",
+      "desc": "Лежит на спине, раздвинув ноги"
+    },
+    {
+      "term": "Kneeling, hands tied",
+      "desc": "На коленях, руки связаны"
+    },
+    {
+      "term": "Against wall, pinned",
+      "desc": "Прижата к стене"
+    },
+    {
+      "term": "Paizuri, titfuck",
+      "desc": "Секс между грудей"
+    },
+    {
+      "term": "Selfie, mirror shot",
+      "desc": "Селфи в зеркале"
+    },
+    {
+      "term": "POV, looking down",
+      "desc": "Вид сверху на неё"
+    },
+    {
+      "term": "Spooning position",
+      "desc": "Поза ложки (сбоку)"
+    },
+    {
+      "term": "69 position",
+      "desc": "Поза 69"
+    },
+    {
+      "term": "Footjob, feet",
+      "desc": "Футджоб, ногами"
+    },
+    {
+      "term": "Gangbang, multiple partners",
+      "desc": "Гэнгбэнг, несколько партнеров"
+    },
+    {
+      "term": "Threesome, MMF",
+      "desc": "Тройничок, MMF"
+    },
+    {
+      "term": "Lesbian scissoring",
+      "desc": "Лесбийский триббинг"
+    },
+    {
+      "term": "Strap-on pegging",
+      "desc": "Страпон, пеггинг"
+    },
+    {
+      "term": "Whipping, BDSM",
+      "desc": "Плеть, BDSM"
+    },
+    {
+      "term": "Golden shower, piss",
+      "desc": "Золотой дождь, писсинг"
+    },
+    {
+      "term": "Breeding pose, mating press",
+      "desc": "Поза для зачатия, mating press"
+    },
+    {
+      "term": "Pile driver position",
+      "desc": "Поза отбойный молоток"
+    },
+    {
+      "term": "Lotus position, intimate",
+      "desc": "Поза лотоса, интимно"
+    },
+    {
+      "term": "Public exposure, flashing",
+      "desc": "Публичное обнажение"
+    },
+    {
+      "term": "Gloryhole, anonymous",
+      "desc": "Глорихол, анонимно"
+    },
+    {
+      "term": "Butterfly position",
+      "desc": "Поза бабочки"
+    },
+    {
+      "term": "Pretzel position",
+      "desc": "Поза претцеля"
+    },
+    {
+      "term": "Standing doggy",
+      "desc": "Стоячий догги"
+    },
+    {
+      "term": "Table top position",
+      "desc": "На столе"
+    },
+    {
+      "term": "Forest clearing, risky",
+      "desc": "В лесной поляне, рискованно"
+    },
+    {
+      "term": "Office desk, bent over",
+      "desc": "На офисном столе, наклонена"
+    },
+    {
+      "term": "Hanging from ceiling",
+      "desc": "Висячая поза"
+    },
+    {
+      "term": "Wheelbarrow position",
+      "desc": "Поза тачки"
+    },
+    {
+      "term": "Amazon position",
+      "desc": "Поза амазонки"
+    },
+    {
+      "term": "Bridge position",
+      "desc": "Поза моста"
+    },
+    {
+      "term": "Crucifix position",
+      "desc": "Поза распятия"
+    },
+    {
+      "term": "Deckchair position",
+      "desc": "Поза шезлонга"
+    },
+    {
+      "term": "Eiffel Tower position",
+      "desc": "Поза Эйфелевой башни"
+    }
+  ],
+  "clothing": [
+    {
+      "term": "Nude, naked",
+      "desc": "Полностью голая"
+    },
+    {
+      "term": "Latex catsuit",
+      "desc": "Латексный костюм"
+    },
+    {
+      "term": "Micro bikini",
+      "desc": "Микро-бикини"
+    },
+    {
+      "term": "Lace lingerie, black",
+      "desc": "Кружевное белье (черное)"
+    },
+    {
+      "term": "See-through shirt",
+      "desc": "Просвечивающая майка"
+    },
+    {
+      "term": "Oversized hoodie",
+      "desc": "Огромное худи (без низа)"
+    },
+    {
+      "term": "School uniform",
+      "desc": "Школьная форма"
+    },
+    {
+      "term": "Maid outfit",
+      "desc": "Костюм горничной"
+    },
+    {
+      "term": "Fishnet stockings",
+      "desc": "Чулки в сетку"
+    },
+    {
+      "term": "Thigh-highs",
+      "desc": "Чулки выше колена"
+    },
+    {
+      "term": "Garter belt",
+      "desc": "Пояс для чулок"
+    },
+    {
+      "term": "Leather harness",
+      "desc": "Портупея"
+    },
+    {
+      "term": "Bondage rope",
+      "desc": "Веревки (шибари)"
+    },
+    {
+      "term": "Unzipped bodysuit",
+      "desc": "Расстегнутое боди"
+    },
+    {
+      "term": "Nurse uniform",
+      "desc": "Форма медсестры"
+    },
+    {
+      "term": "Police outfit",
+      "desc": "Костюм полицейской"
+    },
+    {
+      "term": "Bunny suit",
+      "desc": "Костюм зайки"
+    },
+    {
+      "term": "Wedding dress, torn",
+      "desc": "Свадебное платье, порванное"
+    },
+    {
+      "term": "Gym wear, yoga pants",
+      "desc": "Спортивная одежда, йога-пантс"
+    },
+    {
+      "term": "High heels, stilettos",
+      "desc": "Высокие каблуки"
+    },
+    {
+      "term": "Corset, tight",
+      "desc": "Корсет, тугой"
+    },
+    {
+      "term": "Pantyhose, ripped",
+      "desc": "Колготки, порванные"
+    },
+    {
+      "term": "Apron only",
+      "desc": "Только фартук"
+    },
+    {
+      "term": "Kimono, open",
+      "desc": "Кимоно, распахнутое"
+    },
+    {
+      "term": "French maid costume",
+      "desc": "Костюм французской горничной"
+    },
+    {
+      "term": "Cheerleader outfit",
+      "desc": "Костюм чирлидера"
+    },
+    {
+      "term": "Ninja suit, tight",
+      "desc": "Костюм ниндзя, облегающий"
+    },
+    {
+      "term": "Pirate wench",
+      "desc": "Пиратская девка"
+    },
+    {
+      "term": "Vampire dress, low cut",
+      "desc": "Вампирское платье, глубокий вырез"
+    },
+    {
+      "term": "Angel wings, halo",
+      "desc": "Ангельские крылья, нимб"
+    },
+    {
+      "term": "Devil horns, tail",
+      "desc": "Рога дьявола, хвост"
+    },
+    {
+      "term": "Superhero costume, torn",
+      "desc": "Костюм супергероя, порванный"
+    },
+    {
+      "term": "Prisoner jumpsuit, open",
+      "desc": "Тюремный комбинезон, расстегнутый"
+    },
+    {
+      "term": "Doctor coat, stethoscope",
+      "desc": "Врачебный халат, стетоскоп"
+    },
+    {
+      "term": "Firefighter uniform",
+      "desc": "Форма пожарного"
+    },
+    {
+      "term": "Pilot outfit",
+      "desc": "Форма пилота"
+    },
+    {
+      "term": "Cowgirl boots, hat",
+      "desc": "Ковбойские сапоги, шляпа"
+    },
+    {
+      "term": "Geisha kimono",
+      "desc": "Кимоно гейши"
+    },
+    {
+      "term": "Victorian corset",
+      "desc": "Викторианский корсет"
+    },
+    {
+      "term": "Steampunk gear",
+      "desc": "Стимпанк-одежда"
+    },
+    {
+      "term": "Fairy wings, translucent",
+      "desc": "Крылья феи, прозрачные"
+    },
+    {
+      "term": "Mermaid tail, scales",
+      "desc": "Хвост русалки, чешуя"
+    },
+    {
+      "term": "Alien suit, revealing",
+      "desc": "Костюм инопланетянина, открытый"
+    }
+  ],
+  "accessories": [
+    {
+      "term": "Choker, collar",
+      "desc": "Чокер, ошейник"
+    },
+    {
+      "term": "Glasses",
+      "desc": "Очки"
+    },
+    {
+      "term": "Animal ears",
+      "desc": "Ушки"
+    },
+    {
+      "term": "Tail plug",
+      "desc": "Хвостик (пробка)"
+    },
+    {
+      "term": "Ballgag",
+      "desc": "Кляп"
+    },
+    {
+      "term": "Handcuffs",
+      "desc": "Наручники"
+    },
+    {
+      "term": "Blindfold",
+      "desc": "Повязка на глаза"
+    },
+    {
+      "term": "Vibrator, remote",
+      "desc": "Вибратор, с пультом"
+    },
+    {
+      "term": "Dildo, large",
+      "desc": "Дилдо, большой"
+    },
+    {
+      "term": "Butt plug, jeweled",
+      "desc": "Пробка, с камнем"
+    },
+    {
+      "term": "Nipple clamps",
+      "desc": "Зажимы на соски"
+    },
+    {
+      "term": "Whip, leather",
+      "desc": "Плеть, кожаная"
+    },
+    {
+      "term": "Chains, metal",
+      "desc": "Цепи, металлические"
+    },
+    {
+      "term": "Horns, demon",
+      "desc": "Рога, демонические"
+    }
+  ],
+  "styles": [
+    {
+      "term": "Hyperrealistic, 8k",
+      "desc": "Фотореализм"
+    },
+    {
+      "term": "Anime style",
+      "desc": "Аниме стиль"
+    },
+    {
+      "term": "Hentai, 2d",
+      "desc": "Хентай (рисованный)"
+    },
+    {
+      "term": "3d render, blender",
+      "desc": "3D Рендер"
+    },
+    {
+      "term": "Oil painting",
+      "desc": "Масло"
+    },
+    {
+      "term": "Polaroid, vintage",
+      "desc": "Полароид"
+    },
+    {
+      "term": "Neon noir",
+      "desc": "Неон, ночь"
+    },
+    {
+      "term": "Watercolor, soft",
+      "desc": "Акварель, мягкая"
+    },
+    {
+      "term": "Cyberpunk, futuristic",
+      "desc": "Киберпанк, футуристично"
+    },
+    {
+      "term": "Gothic, dark",
+      "desc": "Готический, темный"
+    },
+    {
+      "term": "Black and white, monochrome",
+      "desc": "Черно-белый, монохром"
+    }
+  ],
+  "environments": [
+    {
+      "term": "Bedroom, messy bed",
+      "desc": "Спальня, разобранная кровать"
+    },
+    {
+      "term": "Shower, wet floor",
+      "desc": "Душ, мокрый пол"
+    },
+    {
+      "term": "Beach, sunset",
+      "desc": "Пляж, закат"
+    },
+    {
+      "term": "Forest, outdoors",
+      "desc": "Лес, на природе"
+    },
+    {
+      "term": "Dungeon, BDSM room",
+      "desc": "Подземелье, BDSM-комната"
+    },
+    {
+      "term": "Office, desk",
+      "desc": "Офис, стол"
+    },
+    {
+      "term": "Poolside, water",
+      "desc": "У бассейна, вода"
+    },
+    {
+      "term": "Car interior",
+      "desc": "Внутри машины"
+    },
+    {
+      "term": "Public park, risky",
+      "desc": "Парк, рискованно"
+    },
+    {
+      "term": "Classroom, school desk",
+      "desc": "Класс, школьная парта"
+    },
+    {
+      "term": "Gym, locker room",
+      "desc": "Спортзал, раздевалка"
+    },
+    {
+      "term": "Rooftop, city view",
+      "desc": "Крыша, вид на город"
+    }
+  ],
+  "actions": [
+    {
+      "term": "Cumming inside, creampie",
+      "desc": "Кончает внутрь, креампай"
+    },
+    {
+      "term": "Squirting, female ejaculation",
+      "desc": "Сквирт, женская эякуляция"
+    },
+    {
+      "term": "Grinding, humping",
+      "desc": "Трется, humping"
+    },
+    {
+      "term": "Kissing, deep",
+      "desc": "Поцелуй, глубокий"
+    },
+    {
+      "term": "Groping, fondling",
+      "desc": "Лапает, ласкает"
+    },
+    {
+      "term": "Teasing, edging",
+      "desc": "Дразнит, edging"
+    },
+    {
+      "term": "Swallowing cum",
+      "desc": "Глотает сперму"
+    },
+    {
+      "term": "Hair pulling",
+      "desc": "Тянет за волосы"
+    },
+    {
+      "term": "Spanking, red ass",
+      "desc": "Шлепки, красная попа"
+    },
+    {
+      "term": "Choking, hands on neck",
+      "desc": "Душит, руки на шее"
+    },
+    {
+      "term": "Tribbing, scissoring",
+      "desc": "Триббинг, ножницы"
+    },
+    {
+      "term": "Foot worship, licking",
+      "desc": "Поклонение ногам, лижет"
+    },
+    {
+      "term": "Ass worship, kissing",
+      "desc": "Поклонение попе, целует"
+    },
+    {
+      "term": "Breast sucking",
+      "desc": "Сосет грудь"
+    },
+    {
+      "term": "Nipple biting",
+      "desc": "Кусает соски"
+    },
+    {
+      "term": "Clit stimulation",
+      "desc": "Стимуляция клитора"
+    },
+    {
+      "term": "G-spot fingering",
+      "desc": "Пальцы в G-точке"
+    },
+    {
+      "term": "Prostate massage",
+      "desc": "Массаж простаты"
+    },
+    {
+      "term": "Dirty talk, whispering",
+      "desc": "Грязные разговоры, шепот"
+    },
+    {
+      "term": "Roleplay, dominant",
+      "desc": "Ролевая игра, доминирует"
+    },
+    {
+      "term": "Submission, begging",
+      "desc": "Подчинение, умоляет"
+    },
+    {
+      "term": "Orgasm denial",
+      "desc": "Запрет оргазма"
+    },
+    {
+      "term": "Multiple orgasms",
+      "desc": "Множественные оргазмы"
+    },
+    {
+      "term": "Afterglow, satisfied",
+      "desc": "После оргазма, удовлетворена"
+    },
+    {
+      "term": "Cum play, licking",
+      "desc": "Игра со спермой, лижет"
+    },
+    {
+      "term": "Saliva trail",
+      "desc": "След слюны"
+    },
+    {
+      "term": "Sweat licking",
+      "desc": "Лижет пот"
+    },
+    {
+      "term": "Body fluids mixing",
+      "desc": "Смешивание жидкостей"
+    },
+    {
+      "term": "Tentacle teasing",
+      "desc": "Дразнит щупальцами"
+    },
+    {
+      "term": "Masturbation, fingering",
+      "desc": "Мастурбация, пальцы"
+    },
+    {
+      "term": "Holding sex toy",
+      "desc": "Держит игрушку"
+    },
+    {
+      "term": "Sucking dick, blowjob",
+      "desc": "Минет"
+    },
+    {
+      "term": "Deepthroat, gagging",
+      "desc": "Глубокий минет"
+    },
+    {
+      "term": "Anal penetration",
+      "desc": "Анальный секс"
+    },
+    {
+      "term": "Double penetration",
+      "desc": "Двойное проникновение"
+    },
+    {
+      "term": "Creampie, leaking",
+      "desc": "Внутрь (вытекает)"
+    },
+    {
+      "term": "Cum shower, bukkake",
+      "desc": "Облита спермой"
+    },
+    {
+      "term": "Standing sex, lifted",
+      "desc": "Стоя, на руках"
+    },
+    {
+      "term": "Facesitting, smothering",
+      "desc": "Сидит на лице"
+    },
+    {
+      "term": "Handjob, stroking",
+      "desc": "Хэндджоб, дрочит"
+    },
+    {
+      "term": "Rimming, anilingus",
+      "desc": "Римминг, анилингус"
+    },
+    {
+      "term": "Fisting, hand inside",
+      "desc": "Фистинг, рука внутри"
+    },
+    {
+      "term": "Bondage suspension",
+      "desc": "Подвешена в бондаже"
+    },
+    {
+      "term": "Tentacle penetration",
+      "desc": "Щупальца, проникновение"
+    },
+    {
+      "term": "Monster sex, beast",
+      "desc": "Секс с монстром"
+    },
+    {
+      "term": "Seated oral",
+      "desc": "Сидячий орал"
+    },
+    {
+      "term": "Wall sex, legs wrapped",
+      "desc": "Секс у стены, ноги обвиты"
+    },
+    {
+      "term": "Chair sex, straddling",
+      "desc": "На стуле, верхом"
+    },
+    {
+      "term": "Car sex, backseat",
+      "desc": "В машине, на заднем сиденье"
+    },
+    {
+      "term": "Shower sex, slippery",
+      "desc": "В душе, скользко"
+    },
+    {
+      "term": "Pool sex, underwater",
+      "desc": "В бассейне, под водой"
+    },
+    {
+      "term": "Beach sex, sand",
+      "desc": "На пляже, песок"
+    },
+    {
+      "term": "Elevator sex, quick",
+      "desc": "В лифте, быстро"
+    },
+    {
+      "term": "Balcony sex, exposed",
+      "desc": "На балконе, открыто"
+    },
+    {
+      "term": "Yoga pose sex",
+      "desc": "Секс в йога-позе"
+    },
+    {
+      "term": "Licking lips, tongue out",
+      "desc": "Облизывает губы, высунула язык"
+    },
+    {
+      "term": "Cum on face, facial",
+      "desc": "Сперма на лице"
+    },
+    {
+      "term": "Drooling, open mouth",
+      "desc": "Слюна, открытый рот"
+    },
+    {
+      "term": "Gasping, surprised",
+      "desc": "Ахает, удивлена"
+    },
+    {
+      "term": "Moaning, pleasure",
+      "desc": "Стонет от удовольствия"
+    }
+  ],
+  "textures": [
+    {
+      "term": "oiled skin",
+      "desc": "маслянистая кожа"
+    },
+    {
+      "term": "wet skin",
+      "desc": "мокрая кожа"
+    },
+    {
+      "term": "sweat",
+      "desc": "пот"
+    },
+    {
+      "term": "goosebumps",
+      "desc": "мурашки"
+    },
+    {
+      "term": "skin indentation",
+      "desc": "вмятины на коже"
+    },
+    {
+      "term": "tan lines",
+      "desc": "линии загара"
+    },
+    {
+      "term": "shiny skin",
+      "desc": "блестящая кожа"
+    },
+    {
+      "term": "freckles",
+      "desc": "веснушки"
+    },
+    {
+      "term": "stretch marks",
+      "desc": "растяжки"
+    },
+    {
+      "term": "veins",
+      "desc": "вены"
+    }
+  ],
+  "lighting": [
+    {
+      "term": "cinematic lighting",
+      "desc": "кинематографическое"
+    },
+    {
+      "term": "dramatic lighting",
+      "desc": "драматическое"
+    },
+    {
+      "term": "golden hour",
+      "desc": "золотой час"
+    },
+    {
+      "term": "blue hour",
+      "desc": "синий час"
+    },
+    {
+      "term": "natural lighting",
+      "desc": "естественное"
+    },
+    {
+      "term": "studio lighting",
+      "desc": "студийное"
+    },
+    {
+      "term": "soft lighting",
+      "desc": "мягкое"
+    },
+    {
+      "term": "hard lighting",
+      "desc": "жесткое"
+    },
+    {
+      "term": "rim light",
+      "desc": "контурный свет"
+    },
+    {
+      "term": "backlight",
+      "desc": "контровой свет"
+    },
+    {
+      "term": "volumetric lighting",
+      "desc": "объемное"
+    },
+    {
+      "term": "neon lighting",
+      "desc": "неоновое"
+    },
+    {
+      "term": "low key lighting",
+      "desc": "низкий ключ"
+    },
+    {
+      "term": "high key lighting",
+      "desc": "высокий ключ"
+    }
+  ],
+  "mood": [
+    {
+      "term": "serene, peaceful",
+      "desc": "безмятежное, мирное"
+    },
+    {
+      "term": "cozy, warm",
+      "desc": "уютное, теплое"
+    },
+    {
+      "term": "intimate",
+      "desc": "интимное"
+    },
+    {
+      "term": "dreamy, ethereal",
+      "desc": "сказочное, неземное"
+    },
+    {
+      "term": "nostalgic",
+      "desc": "ностальгическое"
+    },
+    {
+      "term": "romantic",
+      "desc": "романтическое"
+    },
+    {
+      "term": "dramatic, intense",
+      "desc": "драматичное, напряженное"
+    },
+    {
+      "term": "mysterious",
+      "desc": "таинственное"
+    },
+    {
+      "term": "melancholic",
+      "desc": "меланхоличное"
+    },
+    {
+      "term": "eerie",
+      "desc": "жуткое"
+    },
+    {
+      "term": "energetic, vibrant",
+      "desc": "энергичное, живое"
+    },
+    {
+      "term": "lonely, solitude",
+      "desc": "одинокое"
+    }
+  ]
+}

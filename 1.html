@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Генератор Промптов (RU -> EN)</title>
+    <style>
+        :root {
+            --bg-color: #1a1a1a;
+            --text-color: #e0e0e0;
+            --accent-color: #7c4dff; /* Фиолетовый оттенок для отличия */
+            --input-bg: #2d2d2d;
+            --border-color: #404040;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1 { color: var(--accent-color); }
+        p { color: #bbb; }
+        
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .section {
+            background: var(--input-bg);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            color: #b388ff;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+            font-weight: bold;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-size: 0.9em;
+            color: #ccc;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            background: #121212;
+            border: 1px solid var(--border-color);
+            color: white;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        textarea { resize: vertical; min-height: 60px; }
+
+        .full-width { grid-column: span 2; }
+
+        /* Кнопка генерации */
+        #gen-btn {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.2em;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        #gen-btn:hover { background-color: #651fff; }
+        #gen-btn:disabled { background-color: #555; cursor: not-allowed; }
+
+        /* Спиннер загрузки */
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #fff;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: none;
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        #output {
+            background: #0d0d0d;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #555;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            margin-top: 20px;
+            color: #00e676; /* Зеленый текст как в терминале */
+            min-height: 300px;
+            max-height: 60vh;
+            overflow: auto;
+        }
+
+        .copy-btn {
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            margin-top: 10px;
+            padding: 10px 20px;
+            font-size: 1em;
+            cursor: pointer;
+        }
+        .copy-btn:hover { background-color: #1976D2; }
+
+        /* Адаптив для мобильных */
+        @media (max-width: 600px) {
+            .container { grid-template-columns: 1fr; }
+            .full-width { grid-column: span 1; }
+        }
+
+    </style>
+<script type="text/javascript" nonce="d9d99bf9d6604594bdee4a91985" src="//local.adguard.org?ts=1765474188075&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2US2SoSDHJlcXVlc3RfZGF0YRrIKgowNWMzYWMyZWNiYmFkZjE0ZjAwMDY0NWFhMTMyY2FlZjEwODEwM2EzMjg2MWU1NTExEgsSBxCDrpjGtB8YATLGAZoBCAcGRaoTO3Q_qgG3AQooY29udHJpYnNlcnZpY2VfYmFyZF9zdG9yYWdlX3JlcXVlc3RfZGF0YRKKAS9yZXF1ZXN0X2RhdGEvZzowMDAwMDBmYjQ4YzYxNzAzL2c6MDAwMDAwZmI0OGM2MTcwMy9jX2Y5NWUyNmY0N2VmY2M3ZDAvcl81NTY3ZTVmZTVjYTZmOTFiLzVjM2FjMmVjYmJhZGYxNGYwMDA2NDVhYTEzMmNhZWYxMDgxMDNhMzI4NjFlNTUxMUIMCOSn6skGENjj-vYBkgEYCgltaW1lX3R5cGUSC0IJdGV4dC9odG1skgEdCg5maWxlX21pbWVfdHlwZRILQgl0ZXh0L2h0bWySASkKEHJlcXVlc3RfZXZlbnRfaWQSFXoTCIr4p5mhtZEDFTI6EAgdEVUehpIBCgoEdHlwZRICYBCSAScKD2NvbnZlcnNhdGlvbl9pZBIUQhJjX2Y5NWUyNmY0N2VmY2M3ZDCSASEKBG5hbWUSGUIXUHJvbXB0IEVuZ2luZWVyaW5nLmh0bWySASIKCnJlcXVlc3RfaWQSFEIScl81NTY3ZTVmZTVjYTZmOTFi2gHRAQq-AS9jb250cmliX3NlcnZpY2UvYmxvYnJlZnMvYmFyZF9zdG9yYWdlL3JlcXVlc3RfZGF0YS9NZWRpYURhdGFCbG9icmVmL2dsb2JhbDo6MDAwMDUyYjAwYjUwMDI2ZDowMDAwMDBjNjoyOjAwMDA1MmIwMGI1MDAyNmQ6MDAwMDAwMDAwMDAwMDAwMTo6YmQwOThlOTYwYmU0MTNmODowMDAwMDEyNzQ2YTAzYTU3OjAwMDY0NWFhMTMyZGJjNWYQAyIMCOSn6skGEOf-oN4CigLRJAoECPnXARL7EGh0dHBzOi8vZHJpdmUuZ29vZ2xlLmNvbS92aWV3ZXJuZy90aHVtYj9kcz1BQUVBYmUxcTNuM2pPZ2l3bEI1V3VnbG5WTWF3N1otT0ZTNTVHbTVKN0VBdE83NUlZc1NPdEc5dnhPc1ByUFEwamY0UXBYMERZcUs2YzRITFp0QlFqLUoycDhNQzRqNTVqZGdXdzBPc2hVUUkwbU5VQkdLTnN4NnZUU1dBWHFpeERtWEowRHZfaVZ6a2RxeXFnUGFsZVVFVTJIQ09JZTVzSElSdS1GdjZvMTFLYzI4Xy1XRmlFRTJESEx1OVNTVElmaVBtMVNYdWpmdnA4QXBvSVBzYTVmRmVncm5jRjhJeTRxRWtEbjBzN1lVbHlJRnRkaTktTzItYmdrdzJzYkxHcGY3bXFhdGlSYktHTGViNWFzVldaOVJGdzEyQW9tdllQTUtYOHpGOFoyd0t2TWpLRFczMndZb1lRQndxZ3o2WVF6VC02RHVQcHIxOHRWZzV4dlpEaWxTYkZLZTl4ZkdtQU1EYzhIY3lhU1FCMGdHOVU1bzViWm1CSWRlNUlmaEFUaXl2dEtYaWRtM3RHaC1GRmdUSUpqTm5YMk5TdkQyclA3bjJUajd1ZWtXd1ZmdHFtSXpVclpuNjh2Zkw0ZXFaVUtpcG9uYjQxMmVlRmFSU2lsVVRQT3lYY0FJbmY3NEZUQkRxeDhsR3F1b3FhWXJ4QUE5Vm9JX2ljX3dPLU5teXJGZDFKSVItaHh2MmJFWXlWdW9DZER5SXJ1UmoxbDlEVjF1MFRDTUVESGJIMHc5QWVfajQ2R0ZLR2czX212d2FMVDZzTnJaZWNQeV92SXlOQ0dVY0hfbWF5V05CTkc4ZkpDaG1YMHdpYUpNd1F5MThZQlBrRTZOSnZibHYtYzN4RUFXUHZ2aThmenZhbnF0R1l4NkFyeEpITk1TZ2plVzNTeHlsSGU1cU9Fa3F2dVlwV2VVUjdib29BTm9HX3Q4dm1PcDJIZVY5bmN6MllERXlqRS1RYXlXallEdGl0d1AyRFNDTHg2OXdCVUlPTE5YOEhzZ040R2dSQUVSTUgwSlZ0U3h4clNJVGFjZFh3T3I5RHl2ek82dzFGLXZ6U2V2NWpWNTRBWlVMLWVmTHdhVnVENTdIYkQ4TU9HVVFrdVgta2hFVEhyN29oTkk0WnF3a0tjVzJNbjVNMUZmVmJVQ2ZwM096Zk81X2t0YUtyS3lDdFNTTFNYblhHcG1OSkd1ejBSVm4xRUNxNlVzWXVTNXhCdWJSSWs4QlZuQjB5emNudlpsdjNGQUpMSmpMeFU1NHlKUThKY1JVOW9RbURfWmx3YTdzX25RVElEWG43d0RuUm1GWTl4Qjh0Sy1EbDFWY2tvLUV5dFphRjlYcmd6dWlxcUFFbDE5em1zMy1vN2RjV1lvanRDZGFScWJ4RzhKVmkxSE1qb1MzNUo2dTVpZmdXOUV0eURhUkNURndFNnRvRFN6bTVSUzJNV1BzRFhZaGFfMHVwaUFqNTNoTzVZWUNHMXlFMmpVcVVEWWxuZlg3SkxQdEROSlQySFFYMURkVTVhQWQzNTU0OW5VQUR3QzJNVndialdIbFdqYWRNdWtmUFBWX3RVTUVTX3BQNDV2ZkxvUXFGYURfUUkxSEo0NVNkQ3FFNEdTR1piZ0dnTmRWUE1xZmV6ZkxpcF85SWw1UkphQ0hOcklsSkRYaGhsOUVRR3RTY3VzRzdxbk9XSXctRmVhclhFNng4Vnc0OU1YMWxDbmVkUXU5a1NqdDd4X0xOMDFoRVFERWhkZHBSQW93Q21Lc3pDOFZsaVIwUnRzYVBWQVZZZ3dDSHhQdF9KZjlIQ1JSNXp2TDlqd2ZhM1J4MHYxdmZVR3ZhSUx2ZTRLYkZ5YTZsUk0tVXJNczVOaWJuUDMtdE5rb0ZkYVBZaTQ5WDN4cTV0eUtqS1hlQXl5TFhsdncxSm1hVlhibm1ieDVQVzVjbFFGbzJGQXJyVVZIWnRHWXhVaHdLN1lMbXZxajBXWEZMd0J3SElhSUlpczdVWllSVUJUQjJxdFd1Q0lqeGxxU3ctcVp5R0ZjOEtNV1FDbk4xekRfYjM3dkxTYXJkNkM4ZGNFUzRQYm1rN2VHVlk0WTdkdjFGNFE5N0pDV1FvRHlsUkVwTXFrZ25VbnJ5b2gwWjdIT1RNcGJsdEQwLTRmd3RrWklLbHd1UkpUX014QWlBWXpUUFpvNmhnS1BKT1UxTVpST1l0Qk5IRW1Xd0ZSUU9Da2l3ZFdDQWJjbDV5dDU5WXN4OTVUajdyVlRUd1NPczZqcGZ6blEtU0NfNnpkMHJNTFV0cXlia0NmZ3RfaGU5b1FmTnJ4R1dGUno0ckRSY0NuOGxiNFppOXY2TlNBeC1xUG1kZmF3T0s3OUZhVDdVNTNCeHM0b2FobkFDQUN5cGZ4emkydzFwbXpmZnlJNlZJdzVwSmI2R3kyZlZ3OE5YR2xNZEozMDdpaldJSF9zRENLQS0tSlA0SEJhcnBMdDhQRHRBaklqaXNiU1htXzlyX3l0RkYyendFN0R0T0VHU1hIWXpGTlFxWHBTeVMyT0REcXo2Qlo4dUZUVEc2Nlg3M3h4Zmp6STdabWk3MnVJaFl6alpsVE02bkU5aWdNMlpaOVZwV3hCQUVqZEJna25tX1d3ejVlN3NsUzVkNlRRaTVVSU9BQTFPc3N0Sl9lOWhMdjVfWTFKTWxIV0NWMDZyakJTWHZ1eElCbkRRXzU1aEhWQkEtUk9XY0xybzhub3BUcGcxdWF2TDZYMFJMbFVBSlNBb2g0ampTdm9VX1RsZ1hvVDJIN1RydyUzRCUzRCZjaz1jb250cmlic2VydmljZSZkc21pPXVua25vd24mdz00MDAmcD1wcm9qGvYQaHR0cH%5Btrimmed%287412%29%5D&amp;app=chrome.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="d9d99bf9d6604594bdee4a91985" src="//local.adguard.org?ts=1765474188075&amp;name=AdGuard%20Extra&amp;type=user-script"></script></head>
+<body>
+
+    <h1>🌐 Генератор Промптов (RU → EN)</h1>
+    <p>Заполняй на русском. Программа переведет всё на английский и упакует в JSON.</p>
+
+    <!-- Presets (LocalStorage) -->
+    <div class="section full-width" id="presets-block" style="margin-bottom:20px; display:block;">
+        <div class="section-title">💾 Пресеты</div>
+        <label>Выбрать пресет</label>
+        <select id="presets-select"></select>
+        <div style="display:flex; gap:10px; margin-top:10px;">
+            <button id="save-preset-btn" class="copy-btn">💾 Сохранить текущий</button>
+            <button id="delete-preset-btn" class="copy-btn" style="background:#e53935">❌ Удалить</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="section">
+            <div class="section-title">👤 Персонаж</div>
+            <label>Пол</label>
+            <select id="gender" class="translatable">
+                <option value="Female">Женский</option>
+                <option value="Male">Мужской</option>
+                <option value="Non-binary">Другое</option>
+            </select>
+
+            <label>Возраст / Внешний вид</label>
+            <input type="text" id="age" class="translatable" placeholder="напр: молодая девушка, 20 лет">
+
+            <label>Волосы</label>
+            <textarea id="hair" class="translatable" placeholder="напр: длинные, темно-каштановые, растрепанные"></textarea>
+
+            <label>Лицо / Выражение</label>
+            <textarea id="face" class="translatable" placeholder="напр: светлая кожа, легкий макияж, спокойное выражение"></textarea>
+
+            <label>Тело / Особенности</label>
+            <input type="text" id="body" class="translatable" placeholder="напр: маленькая тату на руке">
+        </div>
+
+        <div class="section">
+            <div class="section-title">👗 Одежда</div>
+            <label>Верх / Основная одежда</label>
+            <input type="text" id="top" class="translatable" placeholder="напр: черное кружевное белье">
+            
+            <label>Стиль одежды</label>
+            <input type="text" id="apparel_style" class="translatable" placeholder="напр: провокационный, дерзкий">
+        </div>
+
+        <div class="section">
+            <div class="section-title">💍 Аксессуары</div>
+            <label>Основные предметы</label>
+            <input type="text" id="acc_main" class="translatable" placeholder="напр: чокер на шее">
+            
+            <label>Украшения (перечисли через запятую)</label>
+            <textarea id="jewelry" class="translatable" placeholder="напр: пирсинг в носу, тонкая цепочка"></textarea>
+        </div>
+
+        <div class="section">
+            <div class="section-title">🏠 Окружение</div>
+            <label>Место действия</label>
+            <input type="text" id="setting" class="translatable" placeholder="напр: спальня, кровать">
+            
+            <label>Текстуры / Предметы рядом</label>
+            <input type="text" id="textures" class="translatable" placeholder="напр: крупный вязаный плед">
+            
+            <label>Фон</label>
+            <input type="text" id="bg" class="translatable" placeholder="напр: мягкие белые подушки">
+        </div>
+
+        <div class="section">
+            <div class="section-title">💡 Свет и Атмосфера</div>
+            <label>Освещение</label>
+            <textarea id="lighting" class="translatable" placeholder="напр: мягкий теплый свет, слегка приглушенный"></textarea>
+            
+            <label>Настроение</label>
+            <input type="text" id="mood" class="translatable" placeholder="напр: уютное, интимное, расслабленное">
+        </div>
+
+        <div class="section">
+            <div class="section-title">📷 Камера и Ракурс</div>
+            <label>Угол съемки</label>
+            <input type="text" id="angle" class="translatable" placeholder="напр: вид сверху, селфи">
+            
+            <label>Кадрирование</label>
+            <input type="text" id="framing" class="translatable" placeholder="напр: крупный план">
+            
+            <label>Стиль фото</label>
+            <input type="text" id="cam_style" class="translatable" placeholder="напр: эстетика смартфона, случайное фото">
+            
+            <label>Помощник стилей</label>
+            <select id="style_helper">
+                <option value="">-- выбрать стиль --</option>
+                <option>Фотореализм</option>
+                <option>Киберпанк</option>
+                <option>Аниме</option>
+                <option>Масло</option>
+                <option>Нуар</option>
+                <option>3D Рендер</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Негативный промпт -->
+    <div class="section full-width">
+        <div class="section-title">⛔ Негативный промпт (Чего избегать)</div>
+        <label>Негативный промпт</label>
+        <textarea id="negative" class="translatable" placeholder="напр: неразмытые, без пятен, без лишних предметов"></textarea>
+    </div>
+
+    <button id="gen-btn" onclick="generateAndTranslate()">
+        <span class="loader" id="loader"></span>
+        <span id="btn-text">Перевести и создать JSON</span>
+    </button>
+
+    <div class="full-width">
+        <textarea id="output" readonly placeholder="Здесь появится готовый английский JSON..."></textarea>
+        <div style="display:flex; gap:10px; margin-top:10px;">
+            <button class="copy-btn" onclick="copyToClipboard()">📋 Скопировать результат</button>
+            <button class="copy-btn" style="background:#757575" onclick="clearAllFields()">✖️ Очистить все поля</button>
+        </div>
+    </div>
+
+    <script>
+        // Функция перевода через бесплатный API Google
+        async function translateText(text) {
+            if (!text || text.trim() === "") return "";
+            
+            // Если текст уже на английском (простая проверка), можно вернуть как есть, 
+            // но для надежности прогоним через API, он вернет то же самое.
+            
+            const sourceLang = 'auto'; // Автоопределение
+            const targetLang = 'en';   // Цель - английский
+            
+            const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sourceLang}&tl=${targetLang}&dt=t&q=${encodeURI(text)}`;
+
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+                // API может разбить длинный текст на куски, склеиваем их обратно
+                if (data && data[0]) {
+                    return data[0].map(item => item[0]).join('');
+                }
+                return text; // Если сбой, возвращаем оригинал
+            } catch (e) {
+                console.error("Ошибка перевода:", e);
+                return text + " [Ошибка перевода]";
+            }
+        }
+
+        async function generateAndTranslate() {
+            const btn = document.getElementById('gen-btn');
+            const loader = document.getElementById('loader');
+            const btnText = document.getElementById('btn-text');
+            
+            // Включаем индикатор загрузки
+            btn.disabled = true;
+            loader.style.display = 'block';
+            btnText.innerText = "Перевожу...";
+
+            const getVal = (id) => document.getElementById(id).value;
+
+            // Собираем данные. 
+            // Важно: Пол в селекте имеет value на английском, его переводить не надо.
+            
+            // Подготовка массива промисов для перевода
+            // Мы переведем все нужные поля параллельно для скорости
+            
+            const fieldsToTranslate = {
+                age: getVal('age'),
+                hair: getVal('hair'),
+                face: getVal('face'),
+                body: getVal('body'),
+                top: getVal('top'),
+                apparel_style: getVal('apparel_style'),
+                acc_main: getVal('acc_main'),
+                jewelry: getVal('jewelry'),
+                negative: getVal('negative'),
+                setting: getVal('setting'),
+                textures: getVal('textures'),
+                bg: getVal('bg'),
+                lighting: getVal('lighting'),
+                mood: getVal('mood'),
+                angle: getVal('angle'),
+                framing: getVal('framing'),
+                cam_style: getVal('cam_style')
+            };
+
+            const translated = {};
+
+            // Запускаем перевод всех полей
+            try {
+                const keys = Object.keys(fieldsToTranslate);
+                const promises = keys.map(key => translateText(fieldsToTranslate[key]));
+                const results = await Promise.all(promises);
+
+                results.forEach((res, index) => {
+                    translated[keys[index]] = res.trim();
+                });
+
+                // Обработка массива украшений ПОСЛЕ перевода
+                let jewelryArray = [];
+                if (translated.jewelry) {
+                    // Нормализуем альтернативные разделители (точка с запятой, полный/китайский знак запятой)
+                    const normalizedJewelry = translated.jewelry.replace(/[;，]/g, ',');
+                    // Разделяем по запятым и очищаем элементы
+                    jewelryArray = normalizedJewelry.split(',').map(item => item.trim()).filter(i => i);
+                }
+
+                // Сборка финального объекта
+                const promptObj = {
+                    "subject": {
+                        "gender": getVal('gender'), // уже на EN из value
+                        "age_appearance": translated.age,
+                        "hair": translated.hair,
+                        "facial_features": translated.face,
+                        "body_details": translated.body
+                    },
+                    "apparel": {
+                        "top": translated.top,
+                        "style": translated.apparel_style
+                    },
+                    "accessories": {
+                        // Если поле пустое, не добавляем его или ставим null? 
+                        // По твоему примеру аксессуары были объектом.
+                        "main_items": translated.acc_main, 
+                        "jewelry": jewelryArray.length > 0 ? jewelryArray : null
+                    },
+                    "environment": {
+                        "setting": translated.setting,
+                        "textures": translated.textures,
+                        "background": translated.bg
+                    },
+                    "lighting_and_atmosphere": {
+                        "lighting": translated.lighting,
+                        "mood": translated.mood
+                    },
+                    "camera_perspective": {
+                        "angle": translated.angle,
+                        "framing": translated.framing,
+                        "style": translated.cam_style
+                    }
+                };
+
+                // Добавляем негативный промпт как ключ верхнего уровня
+                if (translated.negative && translated.negative.trim() !== '') {
+                    promptObj['negative_prompt'] = translated.negative;
+                }
+
+                // Удаляем пустые/ненужные поля перед финальной сериализацией
+                function cleanObject(value) {
+                    // Для массивов: рекурсивно очищаем элементы и удаляем пустые
+                    if (Array.isArray(value)) {
+                        const cleanedArr = value
+                            .map(v => (v && typeof v === 'object') ? cleanObject(v) : v)
+                            .filter(v => !(v === null || v === undefined || v === '' || (Array.isArray(v) && v.length === 0) || (typeof v === 'object' && Object.keys(v).length === 0)));
+                        return cleanedArr.length > 0 ? cleanedArr : undefined;
+                    }
+
+                    // Для объектов: рекурсивно очищаем свойства
+                    if (value && typeof value === 'object') {
+                        const obj = Array.isArray(value) ? [] : {};
+                        Object.keys(value).forEach(key => {
+                            const val = value[key];
+                            const cleanedVal = (val && typeof val === 'object') ? cleanObject(val) : val;
+                            if (!(cleanedVal === null || cleanedVal === undefined || cleanedVal === '' || (Array.isArray(cleanedVal) && cleanedVal.length === 0) || (typeof cleanedVal === 'object' && Object.keys(cleanedVal).length === 0))) {
+                                obj[key] = cleanedVal;
+                            }
+                        });
+                        return Object.keys(obj).length > 0 ? obj : undefined;
+                    }
+
+                    // Для остальных типов возвращаем как есть
+                    return value;
+                }
+
+                const cleanedPrompt = cleanObject(promptObj) || {};
+                const outEl = document.getElementById('output');
+                outEl.value = JSON.stringify(cleanedPrompt, null, 2);
+                adjustOutputHeight();
+
+            } catch (error) {
+                alert("Произошла ошибка при переводе. Проверьте интернет.");
+                console.error(error);
+            } finally {
+                // Выключаем загрузку
+                btn.disabled = false;
+                loader.style.display = 'none';
+                btnText.innerText = "Перевести и создать JSON";
+            }
+        }
+
+        async function copyToClipboard() {
+            const outputEl = document.getElementById('output');
+            const text = outputEl.value;
+
+            // Попытка использовать современный Clipboard API
+            try {
+                if (!navigator.clipboard) throw new Error('Clipboard API не поддерживается');
+                await navigator.clipboard.writeText(text);
+                alert('Скопировано!');
+                return;
+            } catch (err) {
+                console.warn('Не удалось использовать navigator.clipboard:', err);
+            }
+
+            // Фоллбэк: старая схема с выделением и execCommand
+            try {
+                outputEl.select();
+                const successful = document.execCommand && document.execCommand('copy');
+                if (successful) {
+                    alert('Скопировано!');
+                    return;
+                }
+            } catch (e) {
+                console.error('Fallback copy failed:', e);
+            }
+
+            alert('Не удалось автоматически скопировать в буфер обмена. Скопируйте текст вручную.');
+        }
+
+            // --- Presets (LocalStorage) and helpers ---
+            const PRESETS_KEY = 'pe_presets_v1';
+
+            function getAllFieldIds() {
+                return ['gender','age','hair','face','body','top','apparel_style','acc_main','jewelry','setting','textures','bg','lighting','mood','angle','framing','cam_style','negative'];
+            }
+
+            function loadPresets() {
+                try {
+                    const raw = localStorage.getItem(PRESETS_KEY);
+                    return raw ? JSON.parse(raw) : {};
+                } catch (e) {
+                    console.error('Не удалось загрузить пресеты:', e);
+                    return {};
+                }
+            }
+
+            function savePresets(obj) {
+                localStorage.setItem(PRESETS_KEY, JSON.stringify(obj));
+            }
+
+            function populatePresetSelect() {
+                const select = document.getElementById('presets-select');
+                select.innerHTML = '';
+                const defaults = document.createElement('option');
+                defaults.value = '';
+                defaults.text = '-- нет --';
+                select.appendChild(defaults);
+
+                const presets = loadPresets();
+                Object.keys(presets).forEach(name => {
+                    const opt = document.createElement('option');
+                    opt.value = name;
+                    opt.text = name;
+                    select.appendChild(opt);
+                });
+            }
+
+            function applyPreset(name) {
+                if (!name) return;
+                const presets = loadPresets();
+                const data = presets[name];
+                if (!data) return;
+                const ids = getAllFieldIds();
+                ids.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (!el) return;
+                    if (el.tagName.toLowerCase() === 'select') {
+                        el.value = data[id] || el.options[0]?.value || '';
+                    } else {
+                        el.value = data[id] || '';
+                    }
+                });
+            }
+
+            function saveCurrentPreset() {
+                const name = prompt('Имя пресета:');
+                if (!name) return;
+                const ids = getAllFieldIds();
+                const data = {};
+                ids.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (!el) return;
+                    data[id] = el.value;
+                });
+                const presets = loadPresets();
+                presets[name] = data;
+                savePresets(presets);
+                populatePresetSelect();
+                document.getElementById('presets-select').value = name;
+                alert('Пресет сохранён');
+            }
+
+            function deleteCurrentPreset() {
+                const select = document.getElementById('presets-select');
+                const name = select.value;
+                if (!name) { alert('Выберите пресет для удаления'); return; }
+                if (!confirm('Удалить пресет "' + name + '"?')) return;
+                const presets = loadPresets();
+                delete presets[name];
+                savePresets(presets);
+                populatePresetSelect();
+                alert('Пресет удалён');
+            }
+
+            // Style helper: append selected style to cam_style field
+            function addStyleHelper() {
+                const helper = document.getElementById('style_helper');
+                const val = helper.value;
+                if (!val) return;
+                const cam = document.getElementById('cam_style');
+                if (!cam) return;
+                if (cam.value && cam.value.trim() !== '') {
+                    // append with comma separation if not already present
+                    cam.value = cam.value.trim() + ', ' + val;
+                } else {
+                    cam.value = val;
+                }
+                // сброс выбора
+                helper.value = '';
+            }
+
+            // Clear all translatable fields and output
+            function clearAllFields() {
+                const ids = getAllFieldIds();
+                ids.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (!el) return;
+                    if (el.tagName.toLowerCase() === 'select') {
+                        el.selectedIndex = 0;
+                    } else {
+                        el.value = '';
+                    }
+                });
+                document.getElementById('output').value = '';
+                adjustOutputHeight();
+                document.getElementById('presets-select').value = '';
+            }
+
+            // Auto-resize output textarea
+            function adjustOutputHeight() {
+                const out = document.getElementById('output');
+                if (!out) return;
+                out.style.height = 'auto';
+                out.style.height = (out.scrollHeight) + 'px';
+            }
+
+            function initPresetsUI() {
+                populatePresetSelect();
+                document.getElementById('save-preset-btn').addEventListener('click', saveCurrentPreset);
+                document.getElementById('delete-preset-btn').addEventListener('click', deleteCurrentPreset);
+                document.getElementById('presets-select').addEventListener('change', (e) => applyPreset(e.target.value));
+                document.getElementById('style_helper').addEventListener('change', addStyleHelper);
+                // adjust output on manual edits too
+                document.getElementById('output').addEventListener('input', adjustOutputHeight);
+                // initial height
+                adjustOutputHeight();
+            }
+
+            // Инициализация при загрузке
+            document.addEventListener('DOMContentLoaded', initPresetsUI);
+    </script>
+
+</body>
+</html>
